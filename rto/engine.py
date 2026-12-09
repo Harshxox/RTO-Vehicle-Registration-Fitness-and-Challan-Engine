@@ -4,7 +4,6 @@ from __future__ import annotations
 
 from datetime import date, datetime, time, timedelta
 from decimal import Decimal
-from typing import Any
 
 from .rules import (
     CLASSES, DEFAULT_OFFENCES, PRIVATE, TRANSPORT, cesses, completed_years,
@@ -29,21 +28,34 @@ class Engine:
         self.sunset = day(config.get("ev_sunset_date", "2027-01-01"))
         self.registration_fees = {"2W": 300, "LMV_PRIVATE": 600, "LMV_TRANSPORT": 1000,
                                   "HGV": 1500, "BUS": 1500, "EV": 600}
-        self.registration_fees.update(config.get("registration_fees", {}))
+        self.registration_fees.update({kind: int(value) for kind, value in config.get("registration_fees", {}).items()})
         self.fitness_fee = int(config.get("fitness_fee", 0))
         self.permit_renewal_fee = int(config.get("permit_renewal_fee", 0))
         self.permit_fresh_fee = int(config.get("permit_fresh_fee", self.permit_renewal_fee))
-        self.offences = {**DEFAULT_OFFENCES, **config.get("offence_master", {})}
+        require(all(int(x) >= 0 for x in self.registration_fees.values()) and
+                min(self.fitness_fee, self.permit_renewal_fee, self.permit_fresh_fee) >= 0,
+                "fees must be nonnegative")
+        self.offences = config["offence_master"] if "offence_master" in config else DEFAULT_OFFENCES.copy()
+        require(bool(self.offences), "offence master cannot be empty")
+        for code, rule in self.offences.items():
+            require(bool(code) and "amount" in rule and int(rule["amount"]) >= 0 and
+                    int(rule.get("points", 0)) >= 0 and
+                    all(int(rule[field]) >= 0 for field in ("amount_lmv", "amount_other", "repeat_amount", "disqualification_months") if field in rule),
+                    "offence master requires nonnegative amounts and points")
         self.series = list(config.get("series", ["AA"]))
-        require(bool(self.series) and all(len(s) == 2 and s.isalpha() and s.isupper() for s in self.series), "series must contain two uppercase letters")
+        require(bool(self.series) and all(isinstance(s, str) and len(s) == 2 and all("A" <= ch <= "Z" for ch in s) for s in self.series), "series must contain two uppercase letters")
+        require(len(self.series) == len(set(self.series)), "duplicate registration series")
         self.series_index = 0
         self.next_number = int(config.get("series_start_number", 1))
+        require(1 <= self.next_number <= 9999, "series start number must be 0001-9999")
         self.fancy = {}
         for item in config.get("fancy_numbers", []):
             if isinstance(item, int):
-                self.fancy[item] = 3
+                number, tier = item, 3
             else:
-                self.fancy[int(item["number"])] = int(item["tier"])
+                number, tier = int(item["number"]), int(item["tier"])
+            require(number not in self.fancy, "duplicate fancy number")
+            self.fancy[number] = tier
         require(all(1 <= n <= 9999 and tier in {1, 2, 3} for n, tier in self.fancy.items()), "invalid fancy number or tier")
         self.reserves = {1: 100_000, 2: 50_000, 3: 25_000}
         self.vehicles: dict[str, dict] = {}
@@ -105,17 +117,26 @@ class Engine:
     def register(self, c: dict, at: datetime) -> dict:
         on = at.date()
         key = c["vehicle_id"]
+        require(isinstance(key, str) and bool(key.strip()), "vehicle ID is required")
         require(key not in self.vehicles, "vehicle ID already registered")
         kind = c["class"]
         require(kind in CLASSES, "invalid vehicle class")
-        price = int(c["ex_showroom_price"])
-        require(price > 0, "ex-showroom price must be positive")
+        price_value = Decimal(str(c["ex_showroom_price"]))
+        gst_value = Decimal(str(c["gst"]))
+        require(price_value.is_finite() and price_value > 0 and price_value == price_value.to_integral_value(), "ex-showroom price must be positive whole rupees")
+        require(gst_value.is_finite() and gst_value >= 0 and gst_value == gst_value.to_integral_value(), "GST must be nonnegative whole rupees")
+        price, gst = int(price_value), int(gst_value)
+        require(isinstance(c["owner"], str) and bool(c["owner"].strip()), "owner is required")
+        require(isinstance(c["state"], str) and bool(c["state"].strip()), "state is required")
+        require(isinstance(c["fuel"], str) and bool(c["fuel"].strip()), "fuel is required")
+        require(Decimal(str(c.get("engine_cc") or 0)) > 0 or Decimal(str(c.get("power_kw") or 0)) > 0,
+                "positive engine cc or kW required")
+        require(int(c["seats"]) > 0, "positive seat count required")
+        require(Decimal(str(c["laden_tonnes"])) > 0, "positive laden tonnes required")
         require(day(c["manufacture_date"]) <= on, "manufacture date is in the future")
         require(day(c["insurance_until"]) >= on and day(c["puc_until"]) >= on + timedelta(days=30), "valid insurance and 30-day PUC required")
-        require(kind not in {"LMV_TRANSPORT", "BUS"} or int(c.get("seats", 0)) > 0, "positive seat count required")
-        require(kind != "HGV" or Decimal(str(c.get("laden_tonnes", 0))) > 0, "positive laden tonnes required")
-        v = {"id": key, "class": kind, "price": price, "gst": int(c.get("gst", 0)),
-             "fuel": c.get("fuel", "ELECTRIC" if kind == "EV" else "PETROL").upper(),
+        v = {"id": key, "class": kind, "price": price, "gst": gst,
+             "fuel": c["fuel"].upper(),
              "engine_cc": c.get("engine_cc"), "power_kw": c.get("power_kw"),
              "seats": int(c.get("seats", 0)), "laden_tonnes": str(c.get("laden_tonnes", 0)),
              "manufacture_date": c["manufacture_date"], "first_registration_date": on.isoformat(),
@@ -179,6 +200,10 @@ class Engine:
 
     def update_documents(self, c: dict, at: datetime) -> dict:
         v = self._vehicle(c)
+        require("insurance_until" in c or "puc_until" in c, "at least one document date required")
+        for name in ("insurance_until", "puc_until"):
+            if name in c:
+                day(c[name])
         for name in ("insurance_until", "puc_until"):
             if name in c:
                 v[name] = c[name]
@@ -187,7 +212,7 @@ class Engine:
 
     def pay_transport_tax(self, c: dict, at: datetime) -> dict:
         v = self._vehicle(c)
-        self._blocked(v, at.date())
+        self._service(v, at.date())
         require(v["class"] in TRANSPORT, "quarterly tax applies only to transport vehicles")
         start = quarter_start(day(c["quarter_start"]))
         require(start.isoformat() == c["quarter_start"], "quarter_start must be first day of calendar quarter")
@@ -246,7 +271,7 @@ class Engine:
             v["fitness_failure"]["used"] = True
         late_fee = min(5000, max(0, (applied - previous).days) * 50)
         period = 1 if v["class"] in TRANSPORT else 5
-        new_until = years(previous if on <= previous else on, period)
+        new_until = years(previous if applied <= previous else on, period)
         v["fitness"] = {"issued": str(on), "until": str(new_until), "inspection": "PASS", "late_fee": late_fee}
         v["fitness_records"].append(v["fitness"].copy())
         v["fitness_failure"] = None
@@ -414,7 +439,8 @@ class Engine:
         if not ch["contest_at"]:
             return timedelta(0)
         start = moment(ch["contest_at"])
-        finish = min(at, moment(ch["decision_at"]) if ch["decision_at"] else start + timedelta(days=30))
+        finish = min(at, start + timedelta(days=30),
+                     moment(ch["decision_at"]) if ch["decision_at"] else start + timedelta(days=30))
         return max(timedelta(0), finish - start)
 
     def challan_state(self, ch: dict, at: datetime) -> dict:
@@ -447,7 +473,8 @@ class Engine:
                 transition = datetime.combine(issued.date() + timedelta(days=age), time.min)
                 if ch["contest_at"] and moment(ch["contest_at"]) < transition:
                     start = moment(ch["contest_at"])
-                    finish = min(end, moment(ch["decision_at"]) if ch["decision_at"] else start + timedelta(days=30))
+                    finish = min(end, start + timedelta(days=30),
+                                 moment(ch["decision_at"]) if ch["decision_at"] else start + timedelta(days=30))
                     transition += max(timedelta(0), finish - start)
                 if transition <= end:
                     events.append({"at": transition.isoformat(), "status": status})
@@ -478,6 +505,7 @@ class Engine:
         require(ch["evidence"] == "CAMERA" and not ch["driver_licence"], "nomination applies only to unidentified camera offence")
         require(ch["nomination"] is None, "driver already nominated")
         require(at.date() <= day(ch["issued_at"]) + timedelta(days=15), "15-day nomination window has passed")
+        require(isinstance(c["driver_licence"], str) and bool(c["driver_licence"].strip()), "driver licence is required")
         ch["nomination"] = c["driver_licence"]
         ch["history"].append({"at": at.isoformat(), "status": "DRIVER_NOMINATED", "licence": c["driver_licence"]})
         return {"assigned_licence": ch["nomination"]}

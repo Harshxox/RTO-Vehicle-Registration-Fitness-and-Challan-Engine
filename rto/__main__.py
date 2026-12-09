@@ -2,6 +2,7 @@
 
 import argparse
 import json
+from decimal import InvalidOperation
 from pathlib import Path
 
 from .engine import Engine, RuleError
@@ -20,7 +21,7 @@ def main() -> int:
             continue
         try:
             results.append(engine.execute(json.loads(line)))
-        except (ValueError, KeyError, TypeError) as exc:
+        except (ValueError, KeyError, TypeError, InvalidOperation) as exc:
             parser.error(f"command line {line_number}: {exc}")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(results, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")

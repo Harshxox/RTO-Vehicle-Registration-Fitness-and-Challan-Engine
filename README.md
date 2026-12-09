@@ -14,6 +14,8 @@ python -m unittest discover -s tests -v
 
 The output is a JSON array with one result per command. The short example writes nine results; the [Week 2 synthetic scenario](examples/week2_commands.jsonl) runs 42 commands across the core flows, with [checked-in results](examples/week2_results.json). The [Week 2 checkpoint record](WEEK2_CHECKPOINT.md) distinguishes verified local work from the external sharing and team commits still needed. The CLI stops at the first invalid command and gives its file line number. Commands execute in chronological order; dates may repeat. An ISO date means midnight, and an ISO timestamp provides minute or second precision.
 
+The [Week 3 checkpoint](WEEK3_CHECKPOINT.md) and [rule-to-test matrix](RULE_TEST_MATRIX.md) record validation and a test for every BR-01 to BR-32 rule. Harshdeep is the sole current software implementer; the [team handoff](TEAM_TASKS.md) assigns Laya and Aanon review, documentation and viva areas without attributing code to them.
+
 ## Files and input contract
 
 `config.json` contains `ev_sunset_date`, ordered two-letter `series`, optional `series_start_number`, `fancy_numbers` (`number`, `tier` 1–3), fee amounts, and an optional `offence_master`. Fancy numbers are reserved in every series and skipped by sequential allocation. After 9999 the next listed series begins; when the list ends, the two-letter code advances alphabetically. Registration fees, fitness fee, and permit fees are configurable because the brief does not set amounts. The example config makes those choices explicit.
@@ -53,7 +55,7 @@ Inter-state re-registration issues the next available mark from the configured a
 | `challan_ageing` | optional `report_date` |
 | `licence_report` | `licence` |
 
-The default offence master has `NO_HELMET`, `SPEEDING`, `RED_LIGHT`, `NO_INSURANCE`, `DRUNK_DRIVING`, and `EXPIRED_PUC`. The 12-code evaluation master can be supplied in config. Each code needs `amount` and `points`; it may also define `amount_lmv`, `amount_other`, `repeat_amount`, `court`, `disqualification_months`, and `document_waiver`. `NO_INSURANCE` uses a fixed Rs 4,000 repeat amount. The brief does not specify the expired-PUC fine, so the example default is Rs 1,000; replace it with the supplied master when available.
+The default offence master has `NO_HELMET`, `SPEEDING`, `RED_LIGHT`, `NO_INSURANCE`, `DRUNK_DRIVING`, and `EXPIRED_PUC`. A supplied `offence_master` replaces that default in full, so the 12-code evaluation master can be used exactly as provided. Each code needs `amount` and `points`; it may also define `amount_lmv`, `amount_other`, `repeat_amount`, `court`, `disqualification_months`, and `document_waiver`. `NO_INSURANCE` uses a fixed Rs 4,000 repeat amount in the default master. The brief does not specify the expired-PUC fine, so the example default is Rs 1,000; replace it with the supplied master when available.
 
 ## Rule interpretation and gaps
 

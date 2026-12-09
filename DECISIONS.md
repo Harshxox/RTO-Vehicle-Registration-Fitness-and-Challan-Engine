@@ -18,3 +18,5 @@
 16. Made unspecified administrative fees configurable rather than claiming official values.
 17. Used exact challan payment and unique reference validation for reconciliation.
 18. Re-registration after NOC issues the next available permanent mark and retains the prior mark in history.
+19. Validated registration fields and configured series ranges before state changes so malformed input fails clearly.
+20. Used the fitness application date for lateness and anniversary retention, even when inspection occurs later.

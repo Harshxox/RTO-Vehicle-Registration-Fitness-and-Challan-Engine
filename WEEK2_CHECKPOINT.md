@@ -23,7 +23,7 @@ python -m unittest discover -s tests -v
 
 The CLI run processed 42 commands. The test suite has **17 passing tests**, including an end-to-end CLI test that checks tax, marks, migration, fitness, permits, challans and reports. The checked-in result file is a review aid; the integration test independently asserts key outputs rather than only comparing a generated file to itself.
 
-A separate temporary scale check used the brief's stated volume: **400 vehicles, 150 fancy numbers and 900 challans**. The engine processed 1,301 commands and produced a 900-row ageing report successfully in approximately **0.22 seconds** on this machine. That checks basic throughput; it does not replace comparison with the official expected outputs.
+A separate temporary scale check used the brief's stated volume: **400 vehicles, 150 fancy numbers and 900 challans**. The engine processed 1,301 commands and produced a 900-row ageing report successfully in under one second on this machine. That checks basic throughput; it does not replace comparison with the official expected outputs.
 
 ## Checkpoint items requiring external evidence
 
@@ -31,7 +31,7 @@ A separate temporary scale check used the brief's stated volume: **400 vehicles,
 | --- | --- | --- |
 | Git repository named `AI-024-PS-077` | Local Git repository exists and has commits. | Publish it to GitHub or GitLab and record the remote URL. |
 | Share repository link on assignment email thread | No remote URL yet; no message sent. | Reply on the existing team assignment thread with the URL after publication. |
-| Regular commits from all three members | Current commits represent Harshdeep-coordinated work only. | Laya and Aanon must review their assigned modules and make their own traceable commits. Do not relabel existing commits as theirs. |
+| Regular commits from all three members | Current commits came from Harshdeep's sole-build work; early local commits used a generic team identity. | Laya and Aanon must make their own traceable contributions. Do not relabel existing commits as theirs. |
 | Match official sample and visible outputs | Official files have not been received. | When released, run the supplied files and compare every visible expected output; record any rule interpretation change. |
 
 The local Week 2 core-flow implementation is ready for review. The checkpoint cannot be honestly marked fully complete until the remote link is shared and actual teammate contributions exist.

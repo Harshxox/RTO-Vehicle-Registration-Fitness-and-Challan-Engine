@@ -55,6 +55,21 @@ class Week2IntegrationTests(unittest.TestCase):
         self.assertEqual(ageing, {"CH-001": "PAID", "CH-002": "WAIVED", "CH-003": "PAID", "CH-004": "PAID"})
         self.assertEqual(first("licence_report")["points"], 3)
 
+    def test_invalid_command_reports_line_and_writes_no_partial_output(self):
+        valid = (ROOT / "examples" / "commands.jsonl").read_text(encoding="utf-8").splitlines()[0]
+        with tempfile.TemporaryDirectory() as directory:
+            command_file = Path(directory) / "invalid.jsonl"
+            output = Path(directory) / "results.json"
+            command_file.write_text(valid + "\n" + '{"action":"unknown","date":"2026-01-02"}' + "\n", encoding="utf-8")
+            result = subprocess.run(
+                [sys.executable, "-m", "rto", "--config", "examples/config.json",
+                 "--commands", str(command_file), "--output", str(output)],
+                cwd=ROOT, capture_output=True, text=True,
+            )
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("command line 2", result.stderr)
+            self.assertFalse(output.exists())
+
 
 if __name__ == "__main__":
     unittest.main()

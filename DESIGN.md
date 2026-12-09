@@ -4,7 +4,7 @@
 **Team:** Harshdeep Sharma (2460370), Laya Shaju (2460397), Aanon Thomas Lino (2462001)
 **Language:** Python 3.10+
 **Interface:** chronological JSONL command file; no user interface
-**Status:** design and task split assigned by Harshdeep; team confirmation and mentor review pending
+**Status:** Harshdeep is the sole current software implementer; team review and mentor approval pending
 
 ## Problem and scope
 
@@ -147,15 +147,15 @@ The assignment omits registration/fitness/permit fee amounts, the complete 12-co
 
 ## Named module ownership and team tasks
 
-Harshdeep coordinates the software implementation. Each person below has a named module to understand, validate, maintain and explain in the viva. These are assignments from this plan, **not a claim that Laya or Aanon have already authored code or made commits**. The detailed handoff and deliverables are in `TEAM_TASKS.md`.
+Harshdeep is building the software on his laptop. Each person below has a named domain area to review, document and explain in the viva. These assignments are **not code authorship claims**. The detailed handoff is in `TEAM_TASKS.md`.
 
-| Team member | Named software module and rule IDs | Assigned work and evidence |
+| Team member | Assigned area and rule IDs | Assigned work and evidence |
 | --- | --- | --- |
-| Harshdeep Sharma | Registration, road/transport tax, cess, series and auction; BR-01 to BR-11 (`rules.py`, registration/tax functions in `engine.py`). | Own integration and command format; validate slab, EV, quarterly and fancy-number boundaries; commit implementation and tests. |
-| Laya Shaju | Fitness, permit, transfer, hypothecation and migration; BR-12 to BR-22 plus service document gate BR-30 (`engine.py` service functions). | Finalise class/state diagrams and PDF; review these flows, add or correct scenario tests and make a traceable module change. |
-| Aanon Thomas Lino | Challans, offence master, licence points, reports and payment reconciliation; BR-23 to BR-29, BR-31 and BR-32 (`engine.py` challan/report functions, `__main__.py`). | Validate offence clock and 24-month points; add or correct tests; maintain README/decision log and assemble demo evidence. |
+| Harshdeep Sharma | All code and tests; lead registration, road/transport tax, cess, series and auction explanation (BR-01 to BR-11). | Implement `rto/`, integrate the command format, run tests, and own the repository. |
+| Laya Shaju | Review and document fitness, permit, transfer, hypothecation and migration (BR-12 to BR-22 and service gate BR-30). | Check service outputs and edge cases; maintain diagrams and final design PDF; explain the area in viva. |
+| Aanon Thomas Lino | Review and document challans, licence points, reports and reconciliation (BR-23 to BR-29, BR-31 and BR-32). | Check offence clock and points, maintain README/decision log and demo plan, and explain the area in viva. |
 
-The existing code was integrated before this task split. Ownership means each member must now review their functions, correct at least one test or rule interpretation where needed, commit their own contribution, and practise a live change. PDF work alone does not meet the assignment's individual-commit and viva expectation. Cross-cutting BR-30 is enforced by Harshdeep in registration and checked by Laya for services. The week-by-week handoff is in `TEAM_TASKS.md`.
+This split reflects the current sole-build arrangement. The capstone also requires individual commits and a live code change from every member; documentation review alone does not satisfy that expectation. Laya and Aanon need genuine edits and practice on the areas they present. Cross-cutting BR-30 is implemented by Harshdeep and checked by Laya for services. The weekly handoff is in `TEAM_TASKS.md`.
 
 ## Week 1 review checklist
 
@@ -165,6 +165,6 @@ The existing code was integrated before this task split. Ownership means each me
 - [x] Numbered register of every explicit business rule (BR-01 through BR-32).
 - [x] Explicit treatment of every listed boundary case.
 - [x] Language and command-file contract recorded.
-- [x] Named module and weekly tasks assigned to all three team members.
+- [x] Named domain areas and weekly tasks assigned to all three team members, with Harshdeep recorded as sole current code implementer.
 - [ ] All three team members confirm ownership and review the design.
 - [ ] Submit the PDF to the assigned reviewer on the team thread, then capture review comments/approval.

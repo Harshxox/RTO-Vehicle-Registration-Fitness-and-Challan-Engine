@@ -12,7 +12,10 @@ def day(value: str | date | datetime) -> date:
         return value.date()
     if isinstance(value, date):
         return value
-    return date.fromisoformat(value[:10])
+    try:
+        return date.fromisoformat(value)
+    except ValueError:
+        return datetime.fromisoformat(value.replace("Z", "+00:00")).date()
 
 
 def moment(value: str | datetime) -> datetime:
