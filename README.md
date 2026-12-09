@@ -1,0 +1,63 @@
+# AI-024 · PS-077 RTO Engine
+
+Python 3.10+ command-file implementation of vehicle registration, taxes, fitness, permits, transfer, migration, challans, licence points, and reports. It uses only the Python standard library. There is no UI or server.
+
+## Run
+
+From this directory:
+
+```bash
+python -m rto --config examples/config.json --commands examples/commands.jsonl --output results.json
+python -m unittest discover -s tests -v
+```
+
+The output is a JSON array with one result per command. The example writes nine results. The CLI stops at the first invalid command and gives its file line number. Commands execute in chronological order; dates may repeat. An ISO date means midnight, and an ISO timestamp provides minute or second precision.
+
+## Files and input contract
+
+`config.json` contains `ev_sunset_date`, ordered two-letter `series`, optional `series_start_number`, `fancy_numbers` (`number`, `tier` 1–3), fee amounts, and an optional `offence_master`. Fancy numbers are reserved in every series and skipped by sequential allocation. After 9999 the next listed series begins; when the list ends, the two-letter code advances alphabetically. Registration fees, fitness fee, and permit fees are configurable because the brief does not set amounts. The example config makes those choices explicit.
+
+`commands.jsonl` contains one JSON object per line. Every object has `action` and `date`. Blank lines and lines starting with `#` are ignored. A `vehicle_id` identifies a vehicle; a `challan_id` identifies a challan. There is no CSV adapter yet because the Week 2 sample file layouts have not been supplied. The provided JSON format can represent the full sample volume.
+
+### Actions
+
+| Action | Additional fields |
+| --- | --- |
+| `register` | `vehicle_id`, `class`, `ex_showroom_price`, `gst`, `fuel`, `engine_cc` or `power_kw`, `seats`, `laden_tonnes`, `manufacture_date`, `owner`, optional `owner_licence`, `state`, `insurance_until`, `puc_until`, optional `temporary` |
+| `permanent_registration` | `vehicle_id` |
+| `auction` | `vehicle_id`, `number`, `winning_bid`, optional `series` |
+| `update_documents` | `vehicle_id`, `insurance_until` and/or `puc_until` |
+| `pay_transport_tax` | `vehicle_id`, `quarter_start` (Jan/Apr/Jul/Oct 1) |
+| `fitness_inspection` | `vehicle_id`, `result`: `PASS` or `FAIL`, optional `application_date` (defaults to inspection command date) |
+| `permit` | `vehicle_id`, `permit_type`: `CONTRACT`, `STAGE`, `GOODS` |
+| `permit_authorisation` | `vehicle_id` |
+| `add_hypothecation` | `vehicle_id`, `financier` |
+| `financier_noc` | `vehicle_id`, `financier` |
+| `terminate_hypothecation` | `vehicle_id` |
+| `transfer` | `vehicle_id`, `sale_date`, `new_owner`, optional `new_owner_licence` |
+| `issue_noc` | `vehicle_id`, `new_state` |
+| `migrate` | `vehicle_id`, `new_state` |
+| `confirm_noc_utilisation` | `vehicle_id` |
+| `issue_challan` | `challan_id`, `vehicle_id`, `offence_code`, optional `driver_licence`, optional `evidence`: `OFFICER` or `CAMERA` |
+| `contest_challan` | `challan_id` |
+| `decide_challan` | `challan_id`, `decision`: `UPHOLD` or `DISMISS` |
+| `nominate_driver` | `challan_id`, `driver_licence` |
+| `produce_document` | `challan_id`, `document_type`: `insurance` or `puc`, `valid_from`, `valid_until` |
+| `pay_challan` | `challan_id`, exact `amount`, unique `payment_ref` |
+| `court_resolve` | `challan_id`, `disposition`: `PAID` or `DISMISSED`; for `PAID`, `amount` and unique `payment_ref` |
+| `dossier` | `vehicle_id` |
+| `registration_register` | optional `report_date` |
+| `challan_ageing` | optional `report_date` |
+| `licence_report` | `licence` |
+
+The default offence master has `NO_HELMET`, `SPEEDING`, `RED_LIGHT`, `NO_INSURANCE`, `DRUNK_DRIVING`, and `EXPIRED_PUC`. The 12-code evaluation master can be supplied in config. Each code needs `amount` and `points`; it may also define `amount_lmv`, `amount_other`, `repeat_amount`, `court`, `disqualification_months`, and `document_waiver`. `NO_INSURANCE` uses a fixed Rs 4,000 repeat amount. The brief does not specify the expired-PUC fine, so the example default is Rs 1,000; replace it with the supplied master when available.
+
+## Rule interpretation and gaps
+
+The [rule register](DESIGN.md) records every rule and the [decision log](DECISIONS.md) records implementation choices. Amounts are integer rupees. Percentage charges use decimal arithmetic and half-up rupee rounding; the specified refund uses floor rounding. A quarter is a calendar quarter. Late transport tax is 2% for each month or part thereof from its due date, capped at 20%. First-quarter tax is due on registration day when registration happens after the quarter starts. A challan remains payable without surcharge through day 60 at 23:59; escalation starts day 61 at 00:00, and court referral starts day 91 at 00:00, shifted by any contest freeze. A contested challan freezes up to 30 days or until decision, whichever is earlier.
+
+The Week 2 sample and expected output files are absent from the supplied emails. Their exact file format, the complete 12-code offence master, fee schedule, and some unspecified rounding choices may require adjustment when released. The tests cover the explicit boundaries in the brief; they do not certify a match against those unseen expected outputs.
+
+## Repository layout
+
+`rto/rules.py` contains pure tax, date, depreciation, and fine calculations. `rto/engine.py` owns state and validates transitions. `rto/__main__.py` reads the command file. `tests/test_engine.py` is the single-command test suite. `examples/` is a small runnable scenario.

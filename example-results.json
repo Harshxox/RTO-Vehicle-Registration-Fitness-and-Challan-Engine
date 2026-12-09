@@ -1,0 +1,179 @@
+[
+  {
+    "action": "register",
+    "date": "2026-01-01",
+    "result": {
+      "vehicle_id": "V-001",
+      "mark": "KA0001",
+      "temporary_until": null,
+      "charges": {
+        "date": "2026-01-01",
+        "type": "INITIAL_REGISTRATION",
+        "registration_fee": 600,
+        "road_tax": 65000,
+        "cess": {
+          "diesel": 0,
+          "luxury": 0,
+          "green": 0
+        },
+        "total": 65600
+      },
+      "fitness_until": null
+    }
+  },
+  {
+    "action": "register",
+    "date": "2026-01-01",
+    "result": {
+      "vehicle_id": "V-002",
+      "mark": null,
+      "temporary_until": "2026-01-31",
+      "charges": {
+        "date": "2026-01-01",
+        "type": "INITIAL_REGISTRATION",
+        "registration_fee": 300,
+        "road_tax": 5000,
+        "cess": {
+          "diesel": 0,
+          "luxury": 0,
+          "green": 0
+        },
+        "total": 5300
+      },
+      "fitness_until": null
+    }
+  },
+  {
+    "action": "auction",
+    "date": "2026-01-02",
+    "result": {
+      "mark": "KA0002",
+      "winning_bid": 100000,
+      "reserve": 100000
+    }
+  },
+  {
+    "action": "issue_challan",
+    "date": "2026-02-01T10:00:00",
+    "result": {
+      "challan_id": "C-001",
+      "amount": 1000,
+      "repeat": false,
+      "status": "ISSUED"
+    }
+  },
+  {
+    "action": "pay_challan",
+    "date": "2026-04-02T23:59:00",
+    "result": {
+      "status": "PAID",
+      "reconciled_amount": 1000
+    }
+  },
+  {
+    "action": "dossier",
+    "date": "2026-04-03",
+    "result": {
+      "vehicle_id": "V-001",
+      "mark": "KA0001",
+      "class": "LMV_PRIVATE",
+      "owner": "Asha",
+      "state": "KA",
+      "status": "ACTIVE",
+      "insurance_until": "2027-01-01",
+      "puc_until": "2026-12-31",
+      "fitness_until": null,
+      "permit": null,
+      "unpaid_quarters": [],
+      "taxes": [
+        {
+          "date": "2026-01-01",
+          "type": "INITIAL_REGISTRATION",
+          "registration_fee": 600,
+          "road_tax": 65000,
+          "cess": {
+            "diesel": 0,
+            "luxury": 0,
+            "green": 0
+          },
+          "total": 65600
+        }
+      ],
+      "challans": [
+        {
+          "id": "C-001",
+          "offence_code": "SPEEDING",
+          "status": "PAID",
+          "amount_due": 0,
+          "age_days": 61,
+          "history": [
+            {
+              "at": "2026-02-01T10:00:00",
+              "status": "ISSUED"
+            },
+            {
+              "at": "2026-04-02T23:59:00",
+              "status": "PAID",
+              "amount": 1000,
+              "payment_ref": "PAY-001"
+            }
+          ]
+        }
+      ],
+      "transfers": [],
+      "migrations": []
+    }
+  },
+  {
+    "action": "registration_register",
+    "date": "2026-04-03",
+    "result": {
+      "report_date": "2026-01-01",
+      "count": 2,
+      "vehicles": [
+        {
+          "vehicle_id": "V-001",
+          "mark": "KA0001",
+          "owner": "Asha",
+          "class": "LMV_PRIVATE",
+          "state": "KA"
+        },
+        {
+          "vehicle_id": "V-002",
+          "mark": null,
+          "owner": "Bala",
+          "class": "2W",
+          "state": "KA"
+        }
+      ]
+    }
+  },
+  {
+    "action": "challan_ageing",
+    "date": "2026-04-03",
+    "result": {
+      "report_date": "2026-04-03",
+      "challans": [
+        {
+          "challan_id": "C-001",
+          "vehicle_id": "V-001",
+          "status": "PAID",
+          "amount_due": 0,
+          "age_days": 61
+        }
+      ]
+    }
+  },
+  {
+    "action": "licence_report",
+    "date": "2026-04-03",
+    "result": {
+      "licence": "DL-ASHA",
+      "on": "2026-04-03",
+      "points": 3,
+      "status": "VALID",
+      "suspensions": [],
+      "disqualified_until": null
+    }
+  }
+]

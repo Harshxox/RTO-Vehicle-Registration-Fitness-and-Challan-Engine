@@ -1,0 +1,10 @@
+{
+  "ev_sunset_date": "2027-01-01",
+  "series": ["KA", "KB", "KC"],
+  "series_start_number": 1,
+  "fancy_numbers": [{"number": 2, "tier": 1}, {"number": 9, "tier": 3}],
+  "registration_fees": {"2W": 300, "LMV_PRIVATE": 600, "LMV_TRANSPORT": 1000, "HGV": 1500, "BUS": 1500, "EV": 600},
+  "fitness_fee": 500,
+  "permit_fresh_fee": 2000,
+  "permit_renewal_fee": 1000
+}

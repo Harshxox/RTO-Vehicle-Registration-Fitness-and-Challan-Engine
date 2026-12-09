@@ -1,0 +1,9 @@
+{"action":"register","date":"2026-01-01","vehicle_id":"V-001","class":"LMV_PRIVATE","ex_showroom_price":500000,"gst":90000,"fuel":"PETROL","engine_cc":1200,"seats":5,"laden_tonnes":1.5,"manufacture_date":"2025-12-01","owner":"Asha","owner_licence":"DL-ASHA","state":"KA","insurance_until":"2027-01-01","puc_until":"2026-12-31"}
+{"action":"register","date":"2026-01-01","vehicle_id":"V-002","class":"2W","ex_showroom_price":50000,"gst":9000,"fuel":"PETROL","engine_cc":125,"seats":2,"laden_tonnes":0.2,"manufacture_date":"2025-12-01","owner":"Bala","owner_licence":"DL-BALA","state":"KA","insurance_until":"2027-01-01","puc_until":"2026-12-31","temporary":true}
+{"action":"auction","date":"2026-01-02","vehicle_id":"V-002","number":2,"winning_bid":100000}
+{"action":"issue_challan","date":"2026-02-01T10:00:00","challan_id":"C-001","vehicle_id":"V-001","offence_code":"SPEEDING","driver_licence":"DL-ASHA","evidence":"OFFICER"}
+{"action":"pay_challan","date":"2026-04-02T23:59:00","challan_id":"C-001","amount":1000,"payment_ref":"PAY-001"}
+{"action":"dossier","date":"2026-04-03","vehicle_id":"V-001"}
+{"action":"registration_register","date":"2026-04-03","report_date":"2026-01-01"}
+{"action":"challan_ageing","date":"2026-04-03","report_date":"2026-04-03"}
+{"action":"licence_report","date":"2026-04-03","licence":"DL-ASHA"}
