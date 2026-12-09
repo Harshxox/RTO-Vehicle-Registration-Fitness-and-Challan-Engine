@@ -25,12 +25,12 @@ The synthetic scenario processes 42 commands and the guided demo exercises an EV
 
 ## External submission steps
 
-1. Publish this local Git repository as **AI-024-PS-077** on GitHub or GitLab and record its URL here: **pending**.
+1. Git repository published at **https://github.com/Harshxox/RTO-Vehicle-Registration-Fitness-and-Challan-Engine**. Its name differs from the `AI-024-PS-077` naming requested in the assignment brief; the team should confirm that the provided destination is accepted.
 2. Record a real five-minute screen video using `demo/DEMO_SCRIPT.md`, showing the actual run and two edge cases. Add a shareable video URL here: **pending**.
 3. Have Laya and Aanon review their assigned domain areas, make their own real, traceable repository contributions and practise a live code change. Their commits and review evidence are **pending**.
 4. Reply on the original team assignment email thread with subject **AI-024 – Final Submission**, repository URL and demo video URL. The reply is **not sent**.
 5. Attend each student's scheduled viva. Schedule and attendance are **pending**.
 
-The local implementation is by Harshdeep. Assignment of review and presentation areas to teammates does not establish code authorship. The repository and video URLs must be filled with real links before submission.
+The local implementation is by Harshdeep. Assignment of review and presentation areas to teammates does not establish code authorship. The video URL must be filled with a real link before final submission.
 
 A ready-to-fill reply is in `SUBMISSION_EMAIL_DRAFT.md`.
