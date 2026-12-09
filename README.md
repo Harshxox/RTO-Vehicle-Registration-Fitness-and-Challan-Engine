@@ -8,14 +8,17 @@ From this directory:
 
 ```bash
 python -m rto --config examples/config.json --commands examples/commands.jsonl --output results.json
+python -m rto --config examples/config.json --commands examples/week2_commands.jsonl --output week2-results.json
 python -m unittest discover -s tests -v
 ```
 
-The output is a JSON array with one result per command. The example writes nine results. The CLI stops at the first invalid command and gives its file line number. Commands execute in chronological order; dates may repeat. An ISO date means midnight, and an ISO timestamp provides minute or second precision.
+The output is a JSON array with one result per command. The short example writes nine results; the [Week 2 synthetic scenario](examples/week2_commands.jsonl) runs 42 commands across the core flows, with [checked-in results](examples/week2_results.json). The [Week 2 checkpoint record](WEEK2_CHECKPOINT.md) distinguishes verified local work from the external sharing and team commits still needed. The CLI stops at the first invalid command and gives its file line number. Commands execute in chronological order; dates may repeat. An ISO date means midnight, and an ISO timestamp provides minute or second precision.
 
 ## Files and input contract
 
 `config.json` contains `ev_sunset_date`, ordered two-letter `series`, optional `series_start_number`, `fancy_numbers` (`number`, `tier` 1–3), fee amounts, and an optional `offence_master`. Fancy numbers are reserved in every series and skipped by sequential allocation. After 9999 the next listed series begins; when the list ends, the two-letter code advances alphabetically. Registration fees, fitness fee, and permit fees are configurable because the brief does not set amounts. The example config makes those choices explicit.
+
+Inter-state re-registration issues the next available mark from the configured active series and retains the prior mark in the dossier. The brief does not provide a separate series mapping for each state; the series input is treated as a shared allocation pool until official sample files clarify it.
 
 `commands.jsonl` contains one JSON object per line. Every object has `action` and `date`. Blank lines and lines starting with `#` are ignored. A `vehicle_id` identifies a vehicle; a `challan_id` identifies a challan. There is no CSV adapter yet because the Week 2 sample file layouts have not been supplied. The provided JSON format can represent the full sample volume.
 

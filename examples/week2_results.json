@@ -1,0 +1,720 @@
+[
+  {
+    "action": "register",
+    "date": "2016-01-01",
+    "result": {
+      "vehicle_id": "MIG-01",
+      "mark": "KA0001",
+      "temporary_until": null,
+      "charges": {
+        "date": "2016-01-01",
+        "type": "INITIAL_REGISTRATION",
+        "registration_fee": 600,
+        "road_tax": 140000,
+        "cess": {
+          "diesel": 0,
+          "luxury": 0,
+          "green": 0
+        },
+        "total": 140600
+      },
+      "fitness_until": null
+    }
+  },
+  {
+    "action": "register",
+    "date": "2026-01-01",
+    "result": {
+      "vehicle_id": "CAR-01",
+      "mark": "KA0003",
+      "temporary_until": null,
+      "charges": {
+        "date": "2026-01-01",
+        "type": "INITIAL_REGISTRATION",
+        "registration_fee": 600,
+        "road_tax": 65000,
+        "cess": {
+          "diesel": 0,
+          "luxury": 0,
+          "green": 0
+        },
+        "total": 65600
+      },
+      "fitness_until": null
+    }
+  },
+  {
+    "action": "register",
+    "date": "2026-01-01",
+    "result": {
+      "vehicle_id": "BIKE-01",
+      "mark": null,
+      "temporary_until": "2026-01-31",
+      "charges": {
+        "date": "2026-01-01",
+        "type": "INITIAL_REGISTRATION",
+        "registration_fee": 300,
+        "road_tax": 5000,
+        "cess": {
+          "diesel": 0,
+          "luxury": 0,
+          "green": 0
+        },
+        "total": 5300
+      },
+      "fitness_until": null
+    }
+  },
+  {
+    "action": "register",
+    "date": "2026-01-01",
+    "result": {
+      "vehicle_id": "TAXI-01",
+      "mark": "KA0004",
+      "temporary_until": null,
+      "charges": {
+        "date": "2026-01-01",
+        "type": "INITIAL_REGISTRATION",
+        "registration_fee": 1000,
+        "road_tax": 0,
+        "cess": {
+          "diesel": 0,
+          "luxury": 0,
+          "green": 0
+        },
+        "total": 1000
+      },
+      "fitness_until": "2028-01-01"
+    }
+  },
+  {
+    "action": "register",
+    "date": "2026-01-01",
+    "result": {
+      "vehicle_id": "FANCY-01",
+      "mark": null,
+      "temporary_until": "2026-01-31",
+      "charges": {
+        "date": "2026-01-01",
+        "type": "INITIAL_REGISTRATION",
+        "registration_fee": 300,
+        "road_tax": 9600,
+        "cess": {
+          "diesel": 0,
+          "luxury": 0,
+          "green": 0
+        },
+        "total": 9900
+      },
+      "fitness_until": null
+    }
+  },
+  {
+    "action": "pay_transport_tax",
+    "date": "2026-01-01",
+    "result": {
+      "date": "2026-01-01",
+      "type": "QUARTERLY",
+      "quarter_start": "2026-01-01",
+      "base": 1500,
+      "late_fee": 0,
+      "total": 1500
+    }
+  },
+  {
+    "action": "permit",
+    "date": "2026-01-01",
+    "result": {
+      "type": "CONTRACT",
+      "mode": "FRESH",
+      "valid_until": "2031-01-01",
+      "authorisation_until": "2027-01-01",
+      "fee": 2000
+    }
+  },
+  {
+    "action": "add_hypothecation",
+    "date": "2026-01-01",
+    "result": {
+      "financier": "Example Bank"
+    }
+  },
+  {
+    "action": "auction",
+    "date": "2026-01-02",
+    "result": {
+      "mark": "KA0002",
+      "winning_bid": 100000,
+      "reserve": 100000
+    }
+  },
+  {
+    "action": "permanent_registration",
+    "date": "2026-01-02",
+    "result": {
+      "mark": "KA0005"
+    }
+  },
+  {
+    "action": "issue_challan",
+    "date": "2026-01-05",
+    "result": {
+      "challan_id": "CH-001",
+      "amount": 1000,
+      "repeat": false,
+      "status": "ISSUED"
+    }
+  },
+  {
+    "action": "pay_challan",
+    "date": "2026-01-06",
+    "result": {
+      "status": "PAID",
+      "reconciled_amount": 1000
+    }
+  },
+  {
+    "action": "financier_noc",
+    "date": "2026-01-10",
+    "result": {
+      "financier_noc": true
+    }
+  },
+  {
+    "action": "terminate_hypothecation",
+    "date": "2026-01-10",
+    "result": {
+      "hypothecation": null
+    }
+  },
+  {
+    "action": "transfer",
+    "date": "2026-01-31",
+    "result": {
+      "date": "2026-01-31",
+      "sale_date": "2026-01-01",
+      "from": "Priya",
+      "to": "Kiran",
+      "fee": 500,
+      "late_fee": 0
+    }
+  },
+  {
+    "action": "issue_noc",
+    "date": "2026-02-01",
+    "result": {
+      "issued": "2026-02-01",
+      "from_state": "KA",
+      "new_state": "TN",
+      "used": false,
+      "confirmed": false
+    }
+  },
+  {
+    "action": "migrate",
+    "date": "2026-02-01",
+    "result": {
+      "date": "2026-02-01",
+      "type": "MIGRATION",
+      "depreciated_price": 300000,
+      "road_tax": 39000,
+      "cess": {
+        "diesel": 0,
+        "luxury": 0,
+        "green": 0
+      },
+      "total": 39000,
+      "new_state": "TN",
+      "previous_mark": "KA0001",
+      "new_mark": "KA0006"
+    }
+  },
+  {
+    "action": "confirm_noc_utilisation",
+    "date": "2026-02-01",
+    "result": {
+      "refund": 45866,
+      "old_state": "KA"
+    }
+  },
+  {
+    "action": "issue_challan",
+    "date": "2026-02-03",
+    "result": {
+      "challan_id": "CH-002",
+      "amount": 2000,
+      "repeat": false,
+      "status": "ISSUED"
+    }
+  },
+  {
+    "action": "produce_document",
+    "date": "2026-02-04",
+    "result": {
+      "status": "WAIVED",
+      "amount_due": 0
+    }
+  },
+  {
+    "action": "issue_challan",
+    "date": "2026-02-04",
+    "result": {
+      "challan_id": "CH-003",
+      "amount": 1000,
+      "repeat": false,
+      "status": "ISSUED"
+    }
+  },
+  {
+    "action": "nominate_driver",
+    "date": "2026-02-10",
+    "result": {
+      "assigned_licence": "DL-NOMINATED"
+    }
+  },
+  {
+    "action": "pay_challan",
+    "date": "2026-02-10",
+    "result": {
+      "status": "PAID",
+      "reconciled_amount": 1000
+    }
+  },
+  {
+    "action": "issue_challan",
+    "date": "2026-02-11",
+    "result": {
+      "challan_id": "CH-004",
+      "amount": 10000,
+      "repeat": false,
+      "status": "COURT_REFERRED"
+    }
+  },
+  {
+    "action": "court_resolve",
+    "date": "2026-02-12",
+    "result": {
+      "status": "PAID",
+      "amount": 10000
+    }
+  },
+  {
+    "action": "pay_transport_tax",
+    "date": "2026-04-01",
+    "result": {
+      "date": "2026-04-01",
+      "type": "QUARTERLY",
+      "quarter_start": "2026-04-01",
+      "base": 1500,
+      "late_fee": 0,
+      "total": 1500
+    }
+  },
+  {
+    "action": "pay_transport_tax",
+    "date": "2026-07-01",
+    "result": {
+      "date": "2026-07-01",
+      "type": "QUARTERLY",
+      "quarter_start": "2026-07-01",
+      "base": 1500,
+      "late_fee": 0,
+      "total": 1500
+    }
+  },
+  {
+    "action": "pay_transport_tax",
+    "date": "2026-10-01",
+    "result": {
+      "date": "2026-10-01",
+      "type": "QUARTERLY",
+      "quarter_start": "2026-10-01",
+      "base": 1500,
+      "late_fee": 0,
+      "total": 1500
+    }
+  },
+  {
+    "action": "pay_transport_tax",
+    "date": "2027-01-01",
+    "result": {
+      "date": "2027-01-01",
+      "type": "QUARTERLY",
+      "quarter_start": "2027-01-01",
+      "base": 1500,
+      "late_fee": 0,
+      "total": 1500
+    }
+  },
+  {
+    "action": "permit_authorisation",
+    "date": "2027-01-01",
+    "result": {
+      "authorisation_until": "2028-01-01"
+    }
+  },
+  {
+    "action": "pay_transport_tax",
+    "date": "2027-04-01",
+    "result": {
+      "date": "2027-04-01",
+      "type": "QUARTERLY",
+      "quarter_start": "2027-04-01",
+      "base": 1500,
+      "late_fee": 0,
+      "total": 1500
+    }
+  },
+  {
+    "action": "pay_transport_tax",
+    "date": "2027-07-01",
+    "result": {
+      "date": "2027-07-01",
+      "type": "QUARTERLY",
+      "quarter_start": "2027-07-01",
+      "base": 1500,
+      "late_fee": 0,
+      "total": 1500
+    }
+  },
+  {
+    "action": "pay_transport_tax",
+    "date": "2027-10-01",
+    "result": {
+      "date": "2027-10-01",
+      "type": "QUARTERLY",
+      "quarter_start": "2027-10-01",
+      "base": 1500,
+      "late_fee": 0,
+      "total": 1500
+    }
+  },
+  {
+    "action": "fitness_inspection",
+    "date": "2027-11-02",
+    "result": {
+      "result": "FAIL",
+      "free_retest": false,
+      "fee": 500
+    }
+  },
+  {
+    "action": "fitness_inspection",
+    "date": "2027-11-17",
+    "result": {
+      "result": "PASS",
+      "free_retest": true,
+      "fitness_until": "2029-01-01",
+      "late_fee": 0,
+      "fee": 0,
+      "green_tax": 0
+    }
+  },
+  {
+    "action": "pay_transport_tax",
+    "date": "2028-01-01",
+    "result": {
+      "date": "2028-01-01",
+      "type": "QUARTERLY",
+      "quarter_start": "2028-01-01",
+      "base": 1500,
+      "late_fee": 0,
+      "total": 1500
+    }
+  },
+  {
+    "action": "permit_authorisation",
+    "date": "2028-01-01",
+    "result": {
+      "authorisation_until": "2029-01-01"
+    }
+  },
+  {
+    "action": "dossier",
+    "date": "2028-01-01",
+    "result": {
+      "vehicle_id": "TAXI-01",
+      "mark": "KA0004",
+      "class": "LMV_TRANSPORT",
+      "owner": "Fleet Co",
+      "state": "KA",
+      "status": "ACTIVE",
+      "insurance_until": "2040-12-31",
+      "puc_until": "2040-12-31",
+      "fitness_until": "2029-01-01",
+      "permit": {
+        "type": "CONTRACT",
+        "issued": "2026-01-01",
+        "until": "2031-01-01",
+        "authorisation_until": "2029-01-01",
+        "recorded": "2028-01-01"
+      },
+      "unpaid_quarters": [],
+      "taxes": [
+        {
+          "date": "2026-01-01",
+          "type": "INITIAL_REGISTRATION",
+          "registration_fee": 1000,
+          "road_tax": 0,
+          "cess": {
+            "diesel": 0,
+            "luxury": 0,
+            "green": 0
+          },
+          "total": 1000
+        },
+        {
+          "date": "2026-01-01",
+          "type": "QUARTERLY",
+          "quarter_start": "2026-01-01",
+          "base": 1500,
+          "late_fee": 0,
+          "total": 1500
+        },
+        {
+          "date": "2026-04-01",
+          "type": "QUARTERLY",
+          "quarter_start": "2026-04-01",
+          "base": 1500,
+          "late_fee": 0,
+          "total": 1500
+        },
+        {
+          "date": "2026-07-01",
+          "type": "QUARTERLY",
+          "quarter_start": "2026-07-01",
+          "base": 1500,
+          "late_fee": 0,
+          "total": 1500
+        },
+        {
+          "date": "2026-10-01",
+          "type": "QUARTERLY",
+          "quarter_start": "2026-10-01",
+          "base": 1500,
+          "late_fee": 0,
+          "total": 1500
+        },
+        {
+          "date": "2027-01-01",
+          "type": "QUARTERLY",
+          "quarter_start": "2027-01-01",
+          "base": 1500,
+          "late_fee": 0,
+          "total": 1500
+        },
+        {
+          "date": "2027-04-01",
+          "type": "QUARTERLY",
+          "quarter_start": "2027-04-01",
+          "base": 1500,
+          "late_fee": 0,
+          "total": 1500
+        },
+        {
+          "date": "2027-07-01",
+          "type": "QUARTERLY",
+          "quarter_start": "2027-07-01",
+          "base": 1500,
+          "late_fee": 0,
+          "total": 1500
+        },
+        {
+          "date": "2027-10-01",
+          "type": "QUARTERLY",
+          "quarter_start": "2027-10-01",
+          "base": 1500,
+          "late_fee": 0,
+          "total": 1500
+        },
+        {
+          "date": "2028-01-01",
+          "type": "QUARTERLY",
+          "quarter_start": "2028-01-01",
+          "base": 1500,
+          "late_fee": 0,
+          "total": 1500
+        }
+      ],
+      "challans": [],
+      "transfers": [],
+      "migrations": [],
+      "mark_history": [
+        {
+          "date": "2026-01-01",
+          "mark": "KA0004",
+          "state": "KA"
+        }
+      ]
+    }
+  },
+  {
+    "action": "dossier",
+    "date": "2028-01-01",
+    "result": {
+      "vehicle_id": "MIG-01",
+      "mark": "KA0006",
+      "class": "LMV_PRIVATE",
+      "owner": "Mina",
+      "state": "TN",
+      "status": "ACTIVE",
+      "insurance_until": "2040-12-31",
+      "puc_until": "2040-12-31",
+      "fitness_until": null,
+      "permit": null,
+      "unpaid_quarters": [],
+      "taxes": [
+        {
+          "date": "2016-01-01",
+          "type": "INITIAL_REGISTRATION",
+          "registration_fee": 600,
+          "road_tax": 140000,
+          "cess": {
+            "diesel": 0,
+            "luxury": 0,
+            "green": 0
+          },
+          "total": 140600
+        },
+        {
+          "date": "2026-02-01",
+          "type": "MIGRATION",
+          "depreciated_price": 300000,
+          "road_tax": 39000,
+          "cess": {
+            "diesel": 0,
+            "luxury": 0,
+            "green": 0
+          },
+          "total": 39000,
+          "new_state": "TN",
+          "previous_mark": "KA0001",
+          "new_mark": "KA0006"
+        },
+        {
+          "date": "2026-02-01",
+          "type": "OLD_STATE_REFUND",
+          "amount": 45866
+        }
+      ],
+      "challans": [],
+      "transfers": [],
+      "migrations": [
+        {
+          "date": "2026-02-01",
+          "type": "MIGRATION",
+          "depreciated_price": 300000,
+          "road_tax": 39000,
+          "cess": {
+            "diesel": 0,
+            "luxury": 0,
+            "green": 0
+          },
+          "total": 39000,
+          "new_state": "TN",
+          "previous_mark": "KA0001",
+          "new_mark": "KA0006"
+        }
+      ],
+      "mark_history": [
+        {
+          "date": "2016-01-01",
+          "mark": "KA0001",
+          "state": "KA"
+        },
+        {
+          "date": "2026-02-01",
+          "mark": "KA0006",
+          "state": "TN"
+        }
+      ]
+    }
+  },
+  {
+    "action": "registration_register",
+    "date": "2028-01-01",
+    "result": {
+      "report_date": "2026-01-01",
+      "count": 4,
+      "vehicles": [
+        {
+          "vehicle_id": "BIKE-01",
+          "mark": null,
+          "owner": "Ravi",
+          "class": "2W",
+          "state": "KA"
+        },
+        {
+          "vehicle_id": "CAR-01",
+          "mark": "KA0003",
+          "owner": "Priya",
+          "class": "LMV_PRIVATE",
+          "state": "KA"
+        },
+        {
+          "vehicle_id": "FANCY-01",
+          "mark": null,
+          "owner": "Nila",
+          "class": "2W",
+          "state": "KA"
+        },
+        {
+          "vehicle_id": "TAXI-01",
+          "mark": "KA0004",
+          "owner": "Fleet Co",
+          "class": "LMV_TRANSPORT",
+          "state": "KA"
+        }
+      ]
+    }
+  },
+  {
+    "action": "challan_ageing",
+    "date": "2028-01-01",
+    "result": {
+      "report_date": "2026-02-12",
+      "challans": [
+        {
+          "challan_id": "CH-001",
+          "vehicle_id": "CAR-01",
+          "status": "PAID",
+          "amount_due": 0,
+          "age_days": 38
+        },
+        {
+          "challan_id": "CH-002",
+          "vehicle_id": "CAR-01",
+          "status": "WAIVED",
+          "amount_due": 0,
+          "age_days": 9
+        },
+        {
+          "challan_id": "CH-003",
+          "vehicle_id": "CAR-01",
+          "status": "PAID",
+          "amount_due": 0,
+          "age_days": 8
+        },
+        {
+          "challan_id": "CH-004",
+          "vehicle_id": "FANCY-01",
+          "status": "PAID",
+          "amount_due": 0,
+          "age_days": 1
+        }
+      ]
+    }
+  },
+  {
+    "action": "licence_report",
+    "date": "2028-01-01",
+    "result": {
+      "licence": "DL-NOMINATED",
+      "on": "2028-01-01",
+      "points": 3,
+      "status": "VALID",
+      "suspensions": [],
+      "disqualified_until": null
+    }
+  }
+]

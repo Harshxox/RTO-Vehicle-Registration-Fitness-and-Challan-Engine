@@ -106,6 +106,7 @@ class EngineTests(unittest.TestCase):
         migration = e.execute(cmd("migrate", "2026-01-01", vehicle_id="V", new_state="TN"))["result"]
         self.assertEqual(migration["depreciated_price"], 150000)
         self.assertEqual(migration["road_tax"], 19500)
+        self.assertNotEqual(migration["previous_mark"], migration["new_mark"])
         refund = e.execute(cmd("confirm_noc_utilisation", "2026-01-01", vehicle_id="V"))["result"]["refund"]
         self.assertGreater(refund, 0)
         self.assertLess(refund, 65000)

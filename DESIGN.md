@@ -110,7 +110,7 @@ stateDiagram-v2
 | BR-18 | Transfer fee is Rs 150 for 2W, Rs 500 otherwise; after 30 days from sale, add Rs 300 per month or part. |
 | BR-19 | Financier NOC precedes hypothecation termination. |
 | BR-20 | Inter-state NOC needs paid tax and no pending challans. |
-| BR-21 | New-state lifetime tax uses price depreciated 7% per completed year, capped at 70%. |
+| BR-21 | New-state re-registration issues a new mark and charges lifetime tax on price depreciated 7% per completed year, capped at 70%. |
 | BR-22 | Old-state unused lifetime tax is refunded pro-rata over 15 years, rounded down, only after NOC utilisation confirmation within 12 months. |
 | BR-23 | Fines: NO_HELMET Rs 1,000; SPEEDING Rs 1,000 LMV/Rs 2,000 others; RED_LIGHT Rs 1,000; NO_INSURANCE Rs 2,000 first/Rs 4,000 repeat; DRUNK_DRIVING Rs 10,000. Other same-code repeats within 12 months double up to Rs 10,000; dismissed offences do not count. |
 | BR-24 | Challans move from ISSUED to ESCALATED on day 61 with 50% surcharge, then COURT_REFERRED on day 91; court referral blocks RTO services. |

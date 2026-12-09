@@ -17,3 +17,4 @@
 15. Used a 15-year calendar-day fraction for the old-state road-tax refund.
 16. Made unspecified administrative fees configurable rather than claiming official values.
 17. Used exact challan payment and unique reference validation for reconciliation.
+18. Re-registration after NOC issues the next available permanent mark and retains the prior mark in history.

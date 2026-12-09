@@ -1,0 +1,42 @@
+{"action":"register","date":"2016-01-01","vehicle_id":"MIG-01","class":"LMV_PRIVATE","ex_showroom_price":1000000,"gst":180000,"fuel":"PETROL","engine_cc":1500,"seats":5,"laden_tonnes":1.5,"manufacture_date":"2015-12-01","owner":"Mina","owner_licence":"DL-MINA","state":"KA","insurance_until":"2040-12-31","puc_until":"2040-12-31"}
+{"action":"register","date":"2026-01-01","vehicle_id":"CAR-01","class":"LMV_PRIVATE","ex_showroom_price":500000,"gst":90000,"fuel":"PETROL","engine_cc":1200,"seats":5,"laden_tonnes":1.3,"manufacture_date":"2025-12-01","owner":"Priya","owner_licence":"DL-PRIYA","state":"KA","insurance_until":"2040-12-31","puc_until":"2040-12-31"}
+{"action":"register","date":"2026-01-01","vehicle_id":"BIKE-01","class":"2W","ex_showroom_price":50000,"gst":9000,"fuel":"PETROL","engine_cc":125,"seats":2,"laden_tonnes":0.2,"manufacture_date":"2025-12-01","owner":"Ravi","owner_licence":"DL-RAVI","state":"KA","insurance_until":"2040-12-31","puc_until":"2040-12-31","temporary":true}
+{"action":"register","date":"2026-01-01","vehicle_id":"TAXI-01","class":"LMV_TRANSPORT","ex_showroom_price":700000,"gst":126000,"fuel":"DIESEL","engine_cc":1500,"seats":4,"laden_tonnes":2.0,"manufacture_date":"2025-12-01","owner":"Fleet Co","owner_licence":"DL-FLEET","state":"KA","insurance_until":"2040-12-31","puc_until":"2040-12-31"}
+{"action":"register","date":"2026-01-01","vehicle_id":"FANCY-01","class":"2W","ex_showroom_price":80000,"gst":14400,"fuel":"PETROL","engine_cc":150,"seats":2,"laden_tonnes":0.3,"manufacture_date":"2025-12-01","owner":"Nila","owner_licence":"DL-NILA","state":"KA","insurance_until":"2040-12-31","puc_until":"2040-12-31","temporary":true}
+{"action":"pay_transport_tax","date":"2026-01-01","vehicle_id":"TAXI-01","quarter_start":"2026-01-01"}
+{"action":"permit","date":"2026-01-01","vehicle_id":"TAXI-01","permit_type":"CONTRACT"}
+{"action":"add_hypothecation","date":"2026-01-01","vehicle_id":"CAR-01","financier":"Example Bank"}
+{"action":"auction","date":"2026-01-02","vehicle_id":"FANCY-01","number":2,"winning_bid":100000}
+{"action":"permanent_registration","date":"2026-01-02","vehicle_id":"BIKE-01"}
+{"action":"issue_challan","date":"2026-01-05","challan_id":"CH-001","vehicle_id":"CAR-01","offence_code":"SPEEDING","driver_licence":"DL-PRIYA","evidence":"OFFICER"}
+{"action":"pay_challan","date":"2026-01-06","challan_id":"CH-001","amount":1000,"payment_ref":"PAY-001"}
+{"action":"financier_noc","date":"2026-01-10","vehicle_id":"CAR-01","financier":"Example Bank"}
+{"action":"terminate_hypothecation","date":"2026-01-10","vehicle_id":"CAR-01"}
+{"action":"transfer","date":"2026-01-31","vehicle_id":"CAR-01","sale_date":"2026-01-01","new_owner":"Kiran","new_owner_licence":"DL-KIRAN"}
+{"action":"issue_noc","date":"2026-02-01","vehicle_id":"MIG-01","new_state":"TN"}
+{"action":"migrate","date":"2026-02-01","vehicle_id":"MIG-01","new_state":"TN"}
+{"action":"confirm_noc_utilisation","date":"2026-02-01","vehicle_id":"MIG-01"}
+{"action":"issue_challan","date":"2026-02-03","challan_id":"CH-002","vehicle_id":"CAR-01","offence_code":"NO_INSURANCE","evidence":"CAMERA"}
+{"action":"produce_document","date":"2026-02-04","challan_id":"CH-002","document_type":"insurance","valid_from":"2026-01-01","valid_until":"2026-12-31"}
+{"action":"issue_challan","date":"2026-02-04","challan_id":"CH-003","vehicle_id":"CAR-01","offence_code":"RED_LIGHT","evidence":"CAMERA"}
+{"action":"nominate_driver","date":"2026-02-10","challan_id":"CH-003","driver_licence":"DL-NOMINATED"}
+{"action":"pay_challan","date":"2026-02-10","challan_id":"CH-003","amount":1000,"payment_ref":"PAY-003"}
+{"action":"issue_challan","date":"2026-02-11","challan_id":"CH-004","vehicle_id":"FANCY-01","offence_code":"DRUNK_DRIVING","driver_licence":"DL-NILA","evidence":"OFFICER"}
+{"action":"court_resolve","date":"2026-02-12","challan_id":"CH-004","disposition":"PAID","amount":10000,"payment_ref":"COURT-004"}
+{"action":"pay_transport_tax","date":"2026-04-01","vehicle_id":"TAXI-01","quarter_start":"2026-04-01"}
+{"action":"pay_transport_tax","date":"2026-07-01","vehicle_id":"TAXI-01","quarter_start":"2026-07-01"}
+{"action":"pay_transport_tax","date":"2026-10-01","vehicle_id":"TAXI-01","quarter_start":"2026-10-01"}
+{"action":"pay_transport_tax","date":"2027-01-01","vehicle_id":"TAXI-01","quarter_start":"2027-01-01"}
+{"action":"permit_authorisation","date":"2027-01-01","vehicle_id":"TAXI-01"}
+{"action":"pay_transport_tax","date":"2027-04-01","vehicle_id":"TAXI-01","quarter_start":"2027-04-01"}
+{"action":"pay_transport_tax","date":"2027-07-01","vehicle_id":"TAXI-01","quarter_start":"2027-07-01"}
+{"action":"pay_transport_tax","date":"2027-10-01","vehicle_id":"TAXI-01","quarter_start":"2027-10-01"}
+{"action":"fitness_inspection","date":"2027-11-02","vehicle_id":"TAXI-01","result":"FAIL"}
+{"action":"fitness_inspection","date":"2027-11-17","vehicle_id":"TAXI-01","result":"PASS"}
+{"action":"pay_transport_tax","date":"2028-01-01","vehicle_id":"TAXI-01","quarter_start":"2028-01-01"}
+{"action":"permit_authorisation","date":"2028-01-01","vehicle_id":"TAXI-01"}
+{"action":"dossier","date":"2028-01-01","vehicle_id":"TAXI-01"}
+{"action":"dossier","date":"2028-01-01","vehicle_id":"MIG-01"}
+{"action":"registration_register","date":"2028-01-01","report_date":"2026-01-01"}
+{"action":"challan_ageing","date":"2028-01-01","report_date":"2026-02-12"}
+{"action":"licence_report","date":"2028-01-01","licence":"DL-NOMINATED"}

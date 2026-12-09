@@ -123,7 +123,8 @@ class Engine:
              "owner_licence": c.get("owner_licence"), "state": c["state"],
              "insurance_until": c["insurance_until"], "puc_until": c["puc_until"],
              "temporary": bool(c.get("temporary", False)), "temp_until": (on + timedelta(days=30)).isoformat(),
-             "mark": None, "mark_issued_at": None, "initial_owner": c["owner"], "initial_state": c["state"],
+             "mark": None, "mark_issued_at": None, "mark_history": [],
+             "initial_owner": c["owner"], "initial_state": c["state"],
              "document_history": [{"date": str(on), "insurance_until": c["insurance_until"], "puc_until": c["puc_until"]}],
              "taxes": [], "fitness": None, "fitness_records": [], "fitness_failure": None,
              "permit": None, "permit_records": [], "hypothecation": None, "financier_noc": False,
@@ -136,6 +137,7 @@ class Engine:
         if not v["temporary"]:
             v["mark"] = self._allocate_mark()
             v["mark_issued_at"] = str(on)
+            v["mark_history"].append({"date": str(on), "mark": v["mark"], "state": v["state"]})
         if kind in TRANSPORT:
             v["fitness"] = {"until": years(on, 2).isoformat(), "issued": on.isoformat(), "inspection": "NEW"}
             v["fitness_records"].append(v["fitness"].copy())
@@ -150,6 +152,7 @@ class Engine:
         require(v["temporary"] and not v["mark"], "vehicle is already permanently registered")
         v["mark"] = self._allocate_mark()
         v["mark_issued_at"] = str(at.date())
+        v["mark_history"].append({"date": str(at.date()), "mark": v["mark"], "state": v["state"]})
         v["temporary"] = False
         return {"mark": v["mark"]}
 
@@ -169,6 +172,7 @@ class Engine:
         self.issued_marks.add(mark)
         v["mark"] = mark
         v["mark_issued_at"] = str(at.date())
+        v["mark_history"].append({"date": str(at.date()), "mark": mark, "state": v["state"]})
         v["temporary"] = False
         v["taxes"].append({"date": at.date().isoformat(), "type": "FANCY_AUCTION", "amount": bid})
         return {"mark": mark, "winning_bid": bid, "reserve": self.reserves[self.fancy[number]]}
@@ -332,6 +336,7 @@ class Engine:
         v = self._vehicle(c)
         on = at.date()
         self._service(v, on)
+        require(v["mark"] is not None, "permanent registration required for NOC")
         require(not self._unpaid_quarters(v, on), "unpaid transport tax blocks NOC")
         require(not any(self.challan_state(x, at)["status"] not in {"PAID", "DISMISSED", "WAIVED"}
                         for x in self.challans.values() if x["vehicle_id"] == v["id"]), "pending challans block NOC")
@@ -347,13 +352,20 @@ class Engine:
         noc = v["noc"]
         require(noc is not None and not noc["used"], "unused NOC required")
         require(c["new_state"] == noc["new_state"], "NOC state mismatch")
+        require(v["mark"] is not None, "permanent registration required for migration")
         price = depreciated_price(v["price"], day(v["first_registration_date"]), on)
         tax = road_tax(v, price, self.sunset, on)
         cess = cesses(v, price, on, True)
+        old_mark = v["mark"]
+        new_mark = self._allocate_mark()
         charge = {"date": str(on), "type": "MIGRATION", "depreciated_price": price,
-                  "road_tax": tax, "cess": cess, "total": tax + sum(cess.values()), "new_state": c["new_state"]}
+                  "road_tax": tax, "cess": cess, "total": tax + sum(cess.values()), "new_state": c["new_state"],
+                  "previous_mark": old_mark, "new_mark": new_mark}
         v["taxes"].append(charge)
         v["state"] = c["new_state"]
+        v["mark"] = new_mark
+        v["mark_issued_at"] = str(on)
+        v["mark_history"].append({"date": str(on), "mark": new_mark, "state": v["state"]})
         noc["used"] = True
         noc["utilised"] = str(on)
         v["migration_history"].append(charge)
@@ -577,7 +589,8 @@ class Engine:
         docs = next(x for x in reversed(v["document_history"]) if day(x["date"]) <= on)
         fitness = next((x for x in reversed(v["fitness_records"]) if day(x["issued"]) <= on), None)
         permit = next((x for x in reversed(v["permit_records"]) if day(x.get("recorded", x["issued"])) <= on), None)
-        mark = v["mark"] if v["mark_issued_at"] and day(v["mark_issued_at"]) <= on else None
+        mark_entry = next((x for x in reversed(v["mark_history"]) if day(x["date"]) <= on), None)
+        mark = mark_entry["mark"] if mark_entry else None
         challans = [{"id": x["id"], "offence_code": x["offence_code"], **self.challan_state(x, at),
                      "history": self._status_history(x, at)} for x in self.challans.values()
                     if x["vehicle_id"] == v["id"] and day(x["issued_at"]) <= on]
@@ -590,7 +603,8 @@ class Engine:
                 "permit": permit, "unpaid_quarters": self._unpaid_quarters(v, on),
                 "taxes": [x for x in v["taxes"] if day(x["date"]) <= on], "challans": challans,
                 "transfers": [x for x in v["transfer_history"] if day(x["date"]) <= on],
-                "migrations": [x for x in v["migration_history"] if day(x["date"]) <= on]}
+                "migrations": [x for x in v["migration_history"] if day(x["date"]) <= on],
+                "mark_history": [x for x in v["mark_history"] if day(x["date"]) <= on]}
 
     def registration_register(self, c: dict, at: datetime) -> dict:
         on = day(c.get("report_date", at.date()))
