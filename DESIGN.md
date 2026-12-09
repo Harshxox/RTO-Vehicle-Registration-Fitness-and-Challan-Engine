@@ -4,7 +4,7 @@
 **Team:** Harshdeep Sharma (2460370), Laya Shaju (2460397), Aanon Thomas Lino (2462001)
 **Language:** Python 3.10+
 **Interface:** chronological JSONL command file; no user interface
-**Status:** design package ready for team and mentor review; ownership split below is proposed
+**Status:** design and task split assigned by Harshdeep; team confirmation and mentor review pending
 
 ## Problem and scope
 
@@ -145,17 +145,17 @@ stateDiagram-v2
 
 The assignment omits registration/fitness/permit fee amounts, the complete 12-code offence master, expired-PUC fine, detailed series/fancy file layout, and the visible expected-output schema. These are configuration values or adapters to reconcile when Week 2 files arrive. The sample configuration is illustrative, not an official fee notification. We interpret slab percentages as a single rate on the full ex-showroom price (not progressive marginal taxation), exactly as the threshold wording suggests. Tax and cesses are computed separately from price. A calendar quarter begins 1 Jan, 1 Apr, 1 Jul or 1 Oct. A contest pauses escalation for at most 30 days, ending earlier on decision. The migration refund uses remaining calendar days through the 15th registration anniversary divided by all days in that 15-year period. These decisions are recorded so they can be changed if the supplied expected outputs establish a different convention.
 
-## Proposed module ownership and review plan
+## Named module ownership and team tasks
 
-Harshdeep is the user coordinating the software implementation. The following names identify **proposed functional ownership for team review and viva preparation**, not a claim that the other members have already written code or made commits.
+Harshdeep coordinates the software implementation. Each person below has a named module to understand, validate, maintain and explain in the viva. These are assignments from this plan, **not a claim that Laya or Aanon have already authored code or made commits**. The detailed handoff and deliverables are in `TEAM_TASKS.md`.
 
-| Team member | Proposed module to own and explain | Week 1 review responsibility |
+| Team member | Named software module and rule IDs | Assigned work and evidence |
 | --- | --- | --- |
-| Harshdeep Sharma | Registration, mark allocation, tax and cess calculations (`rules.py`, registration part of `engine.py`) | Validate price slabs, series and auction boundaries; integrate command format. |
-| Laya Shaju | Fitness, permit, transfer and migration flows (`engine.py` service sections) | Check state transitions, fees, NOC/refund scenarios and design diagrams. |
-| Aanon Thomas Lino | Challans, licence points, reports and command runner (`engine.py`, `__main__.py`) | Check offence clock, rolling points, report outputs and test cases. |
+| Harshdeep Sharma | Registration, road/transport tax, cess, series and auction; BR-01 to BR-11 (`rules.py`, registration/tax functions in `engine.py`). | Own integration and command format; validate slab, EV, quarterly and fancy-number boundaries; commit implementation and tests. |
+| Laya Shaju | Fitness, permit, transfer, hypothecation and migration; BR-12 to BR-22 plus service document gate BR-30 (`engine.py` service functions). | Finalise class/state diagrams and PDF; review these flows, add or correct scenario tests and make a traceable module change. |
+| Aanon Thomas Lino | Challans, offence master, licence points, reports and payment reconciliation; BR-23 to BR-29, BR-31 and BR-32 (`engine.py` challan/report functions, `__main__.py`). | Validate offence clock and 24-month points; add or correct tests; maintain README/decision log and assemble demo evidence. |
 
-The assignment expects **each member to commit and modify their own module live in the viva**. Before submitting the team PDF, all three should accept or revise this split, review the corresponding source, contribute traceable work, and be ready to make a rule change. PDF production alone does not satisfy that requirement.
+The existing code was integrated before this task split. Ownership means each member must now review their functions, correct at least one test or rule interpretation where needed, commit their own contribution, and practise a live change. PDF work alone does not meet the assignment's individual-commit and viva expectation. Cross-cutting BR-30 is enforced by Harshdeep in registration and checked by Laya for services. The week-by-week handoff is in `TEAM_TASKS.md`.
 
 ## Week 1 review checklist
 
@@ -165,6 +165,6 @@ The assignment expects **each member to commit and modify their own module live 
 - [x] Numbered register of every explicit business rule (BR-01 through BR-32).
 - [x] Explicit treatment of every listed boundary case.
 - [x] Language and command-file contract recorded.
-- [x] Proposed ownership assigned to all three named members.
+- [x] Named module and weekly tasks assigned to all three team members.
 - [ ] All three team members confirm ownership and review the design.
 - [ ] Submit the PDF to the assigned reviewer on the team thread, then capture review comments/approval.
