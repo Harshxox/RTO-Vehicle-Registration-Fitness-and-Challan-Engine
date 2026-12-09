@@ -1,0 +1,36 @@
+# Week 4 final submission record - AI-024 / PS-077
+
+## Local deliverables
+
+| Requirement | Evidence | Status |
+| --- | --- | --- |
+| README and runnable repository | `README.md`, `rto/`, `examples/` | Ready locally |
+| Updated design document (PDF) | `Final_Design_AI-024_PS-077.pdf`, source `DESIGN.md` | Ready locally; team/mentor review pending |
+| Test suite and rule traceability | `tests/test_engine.py`, `RULE_TEST_MATRIX.md` | 38 passing tests; BR-01 to BR-32 mapped |
+| Decision log | `DECISIONS.md` | 22 recorded decisions |
+| Five-minute main-flow and two-edge-case demo | `demo/run_demo.py`, `demo/DEMO_SCRIPT.md` | Walkthrough ready; actual screen recording and link pending |
+| One-page summary and viva preparation | `PROJECT_SUMMARY.md`, `VIVA_GUIDE.md` | Ready locally; viva attendance pending |
+
+## Verification commands
+
+From the repository root:
+
+```bash
+python -m unittest discover -s tests -v
+python -m rto --config examples/config.json --commands examples/week2_commands.jsonl --output week2-results.json
+python demo/run_demo.py --auto
+```
+
+The synthetic scenario processes 42 commands and the guided demo exercises an EV on the exemption sunset date and challan payment at day 60 23:59 versus day 61 00:00. A separate synthetic scale run processed 400 vehicles, 150 fancy numbers and 900 challans. The official sample files, 12-code offence master and expected outputs have not been received, so an exact comparison against the evaluator's data is still open.
+
+## External submission steps
+
+1. Publish this local Git repository as **AI-024-PS-077** on GitHub or GitLab and record its URL here: **pending**.
+2. Record a real five-minute screen video using `demo/DEMO_SCRIPT.md`, showing the actual run and two edge cases. Add a shareable video URL here: **pending**.
+3. Have Laya and Aanon review their assigned domain areas, make their own real, traceable repository contributions and practise a live code change. Their commits and review evidence are **pending**.
+4. Reply on the original team assignment email thread with subject **AI-024 – Final Submission**, repository URL and demo video URL. The reply is **not sent**.
+5. Attend each student's scheduled viva. Schedule and attendance are **pending**.
+
+The local implementation is by Harshdeep. Assignment of review and presentation areas to teammates does not establish code authorship. The repository and video URLs must be filled with real links before submission.
+
+A ready-to-fill reply is in `SUBMISSION_EMAIL_DRAFT.md`.

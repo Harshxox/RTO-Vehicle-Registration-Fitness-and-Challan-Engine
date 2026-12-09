@@ -20,3 +20,5 @@
 18. Re-registration after NOC issues the next available permanent mark and retains the prior mark in history.
 19. Validated registration fields and configured series ranges before state changes so malformed input fails clearly.
 20. Used the fitness application date for lateness and anniversary retention, even when inspection occurs later.
+21. Kept the Week 1 design PDF as a checkpoint artifact and generated a separate final design PDF from the updated editable design.
+22. Used a guided terminal demo with real engine execution and two date boundaries; a video link will be recorded only after an actual screen capture is made.

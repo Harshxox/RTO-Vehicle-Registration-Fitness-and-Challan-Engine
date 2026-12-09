@@ -10,11 +10,12 @@ From this directory:
 python -m rto --config examples/config.json --commands examples/commands.jsonl --output results.json
 python -m rto --config examples/config.json --commands examples/week2_commands.jsonl --output week2-results.json
 python -m unittest discover -s tests -v
+python demo/run_demo.py
 ```
 
 The output is a JSON array with one result per command. The short example writes nine results; the [Week 2 synthetic scenario](examples/week2_commands.jsonl) runs 42 commands across the core flows, with [checked-in results](examples/week2_results.json). The [Week 2 checkpoint record](WEEK2_CHECKPOINT.md) distinguishes verified local work from the external sharing and team commits still needed. The CLI stops at the first invalid command and gives its file line number. Commands execute in chronological order; dates may repeat. An ISO date means midnight, and an ISO timestamp provides minute or second precision.
 
-The [Week 3 checkpoint](WEEK3_CHECKPOINT.md) and [rule-to-test matrix](RULE_TEST_MATRIX.md) record validation and a test for every BR-01 to BR-32 rule. Harshdeep is the sole current software implementer; the [team handoff](TEAM_TASKS.md) assigns Laya and Aanon review, documentation and viva areas without attributing code to them.
+The [Week 3 checkpoint](WEEK3_CHECKPOINT.md) and [rule-to-test matrix](RULE_TEST_MATRIX.md) record validation and a test for every BR-01 to BR-32 rule. The [guided Week 4 demo](demo/DEMO_SCRIPT.md) runs the main flow and two edge cases; use `python demo/run_demo.py --auto` for an unattended check. Harshdeep is the sole current software implementer; the [team handoff](TEAM_TASKS.md) assigns Laya and Aanon review, documentation and viva areas without attributing code to them.
 
 ## Files and input contract
 
@@ -59,10 +60,14 @@ The default offence master has `NO_HELMET`, `SPEEDING`, `RED_LIGHT`, `NO_INSURAN
 
 ## Rule interpretation and gaps
 
-The [Week 1 design PDF](Week1_Design_AI-024_PS-077.pdf) is the submission-ready draft; its editable source is the [rule register and design](DESIGN.md). [Team tasks](TEAM_TASKS.md) names each member's module and weekly deliverables. The [decision log](DECISIONS.md) records implementation choices. Amounts are integer rupees. Percentage charges use decimal arithmetic and half-up rupee rounding; the specified refund uses floor rounding. A quarter is a calendar quarter. Late transport tax is 2% for each month or part thereof from its due date, capped at 20%. First-quarter tax is due on registration day when registration happens after the quarter starts. A challan remains payable without surcharge through day 60 at 23:59; escalation starts day 61 at 00:00, and court referral starts day 91 at 00:00, shifted by any contest freeze. A contested challan freezes up to 30 days or until decision, whichever is earlier.
+The [final design PDF](Final_Design_AI-024_PS-077.pdf) is the Week 4 design deliverable; its editable source is the [rule register and design](DESIGN.md). The [Week 1 design PDF](Week1_Design_AI-024_PS-077.pdf) preserves the original checkpoint. [Team tasks](TEAM_TASKS.md) names each member's assigned area and weekly deliverables. The [decision log](DECISIONS.md) records implementation choices. Amounts are integer rupees. Percentage charges use decimal arithmetic and half-up rupee rounding; the specified refund uses floor rounding. A quarter is a calendar quarter. Late transport tax is 2% for each month or part thereof from its due date, capped at 20%. First-quarter tax is due on registration day when registration happens after the quarter starts. A challan remains payable without surcharge through day 60 at 23:59; escalation starts day 61 at 00:00, and court referral starts day 91 at 00:00, shifted by any contest freeze. A contested challan freezes up to 30 days or until decision, whichever is earlier.
 
 The Week 2 sample and expected output files are absent from the supplied emails. Their exact file format, the complete 12-code offence master, fee schedule, and some unspecified rounding choices may require adjustment when released. The tests cover the explicit boundaries in the brief; they do not certify a match against those unseen expected outputs.
 
 ## Repository layout
 
 `rto/rules.py` contains pure tax, date, depreciation, and fine calculations. `rto/engine.py` owns state and validates transitions. `rto/__main__.py` reads the command file. `tests/test_engine.py` is the single-command test suite. `examples/` is a small runnable scenario.
+
+## Final submission and viva
+
+The [Week 4 submission record](FINAL_SUBMISSION.md) lists the local deliverables, verification and external steps still needed. The [one-page project summary](PROJECT_SUMMARY.md) and [viva guide](VIVA_GUIDE.md) support the presentation. A five-minute screen recording must show the real program run and two edge cases; the repository currently contains its runnable walkthrough and narration plan, not a completed video link. Publishing the repository, replying on the assignment email thread and attending the viva require actions outside this local checkout. Teammate commits must reflect their own real edits.

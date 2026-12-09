@@ -1,10 +1,10 @@
-# Week 1 design - AI-024 / PS-077
+# Final design - AI-024 / PS-077
 
 **Project:** RTO Vehicle Registration, Fitness and Challan Engine
 **Team:** Harshdeep Sharma (2460370), Laya Shaju (2460397), Aanon Thomas Lino (2462001)
 **Language:** Python 3.10+
 **Interface:** chronological JSONL command file; no user interface
-**Status:** Harshdeep is the sole current software implementer; team review and mentor approval pending
+**Status:** Local implementation and synthetic verification complete; official sample reconciliation, team review and mentor approval pending
 
 ## Problem and scope
 
@@ -156,6 +156,10 @@ Harshdeep is building the software on his laptop. Each person below has a named 
 | Aanon Thomas Lino | Review and document challans, licence points, reports and reconciliation (BR-23 to BR-29, BR-31 and BR-32). | Check offence clock and points, maintain README/decision log and demo plan, and explain the area in viva. |
 
 This split reflects the current sole-build arrangement. The capstone also requires individual commits and a live code change from every member; documentation review alone does not satisfy that expectation. Laya and Aanon need genuine edits and practice on the areas they present. Cross-cutting BR-30 is implemented by Harshdeep and checked by Laya for services. The weekly handoff is in `TEAM_TASKS.md`.
+
+## Implementation and verification at Week 4
+
+`rto/rules.py` contains pure charge and date calculations; `rto/engine.py` owns vehicle, challan and licence state; `rto/__main__.py` reads ordered JSONL commands and writes JSON results. The repository includes a 42-command synthetic scenario, 38 automated tests, and `RULE_TEST_MATRIX.md` linking BR-01 through BR-32 to tests. The guided demo in `demo/run_demo.py` shows the main flow and two date boundaries. The sample input and offence master supplied for evaluation are still unavailable, so this verification cannot establish exact agreement with the official expected outputs.
 
 ## Week 1 review checklist
 
