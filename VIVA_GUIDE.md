@@ -2,6 +2,8 @@
 
 The panel may ask each member to explain and modify their own module. Harshdeep has implemented the current code. Laya and Aanon have assigned areas for review and explanation, but the assignment explicitly expects genuine individual commits and live code changes. Each person should practise on their area and commit their own work before the viva.
 
+The [current screen recording](https://drive.google.com/file/d/1d_bc8Imf5juSVkK1Osfs4VpRQA9UALEv/view?usp=drivesdk) provides a walkthrough of the main flow and two date boundaries. It runs 3:42.9, so replace it with a genuine approximately five-minute recording for final submission.
+
 ## Core explanations
 
 **Tax slab and cess order:** Read `rto/rules.py::road_tax` and `cesses`. Choose the percentage from class and price band, multiply by ex-showroom price excluding GST, then calculate diesel/luxury/green charges separately on price. A Rs 5 lakh private LMV uses 13%, giving Rs 65,000; a price above Rs 20 lakh triggers luxury cess. EVs have no cess and use 0% before, 5% on/after the sunset date.

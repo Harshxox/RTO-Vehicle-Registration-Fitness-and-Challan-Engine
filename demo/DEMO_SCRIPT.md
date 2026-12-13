@@ -13,4 +13,6 @@ Record the terminal while running `python demo/run_demo.py` from the repository 
 | 4:10-4:45 | Section 6: day 60 versus 61 edge. | “Payment at 23:59 on day 60 is Rs 1,000; at 00:00 on day 61 the 50% surcharge makes it Rs 1,500.” |
 | 4:45-5:00 | Show `RULE_TEST_MATRIX.md` and final test summary. | “All 32 numbered rules have linked tests. The official evaluation files were not supplied, so synthetic data is marked as such.” |
 
+The [current Drive recording](https://drive.google.com/file/d/1d_bc8Imf5juSVkK1Osfs4VpRQA9UALEv/view?usp=drivesdk) shows the main flow and two edge cases but runs 3:42.9. Record a genuine approximately five-minute version before final submission and replace that link in `FINAL_SUBMISSION.md` and `SUBMISSION_EMAIL_DRAFT.md`.
+
 Before recording, increase terminal font size, hide personal notifications, and keep the repository and test output visible. The video should include the real program run and two edge cases. Save the recording outside the Git repository if it exceeds hosting limits, then put its shareable URL in `FINAL_SUBMISSION.md` and the final email. Do not claim another member narrated or coded a part they did not.

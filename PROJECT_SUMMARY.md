@@ -16,7 +16,7 @@ Registration computes fees, road tax and cesses from ex-showroom price excluding
 
 ## Evidence
 
-The repository includes a 42-command synthetic end-to-end scenario, checked-in output, 38 automated tests and a rule-to-test matrix for BR-01 to BR-32. A scale check processed 400 vehicles, 150 fancy numbers and 900 challans. Run the suite with `python -m unittest discover -s tests -v`.
+The repository includes a 42-command synthetic end-to-end scenario, checked-in output, 38 automated tests and a rule-to-test matrix for BR-01 to BR-32. A scale check processed 400 vehicles, 150 fancy numbers and 900 challans. Run the suite with `python -m unittest discover -s tests -v`. The [current demo recording](https://drive.google.com/file/d/1d_bc8Imf5juSVkK1Osfs4VpRQA9UALEv/view?usp=drivesdk) is 3:42.9; a five-minute version is still needed for submission.
 
 ## Key design choices and limits
 
