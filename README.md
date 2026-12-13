@@ -1,6 +1,6 @@
 # AI-024 · PS-077 RTO Engine
 
-Python 3.10+ command-file implementation of vehicle registration, taxes, fitness, permits, transfer, migration, challans, licence points, and reports. It uses only the Python standard library. There is no UI or server.
+Python 3.10+ command-file implementation of vehicle registration, taxes, fitness, permits, transfer, migration, challans, licence points, and reports. The program uses only the Python standard library; pytest is an optional test dependency. There is no UI or server.
 
 ## Run
 
@@ -12,6 +12,8 @@ python -m rto --config examples/config.json --commands examples/week2_commands.j
 python -m unittest discover -s tests -v
 python demo/run_demo.py
 ```
+
+For the submission's pytest command, install the test dependency once with `python -m pip install -r requirements-dev.txt`, then run all tests with **`python -m pytest -q`**.
 
 The output is a JSON array with one result per command. The short example writes nine results; the [Week 2 synthetic scenario](examples/week2_commands.jsonl) runs 42 commands across the core flows, with [checked-in results](examples/week2_results.json). The [Week 2 checkpoint record](WEEK2_CHECKPOINT.md) distinguishes verified local work from the external sharing and team commits still needed. The CLI stops at the first invalid command and gives its file line number. Commands execute in chronological order; dates may repeat. An ISO date means midnight, and an ISO timestamp provides minute or second precision.
 

@@ -6,8 +6,8 @@
 | --- | --- | --- |
 | README and runnable repository | `README.md`, `rto/`, `examples/` | Ready locally |
 | Updated design document (PDF) | `Final_Design_AI-024_PS-077.pdf`, source `DESIGN.md` | Ready locally; team/mentor review pending |
-| Test suite and rule traceability | `tests/test_engine.py`, `RULE_TEST_MATRIX.md` | 38 passing tests; BR-01 to BR-32 mapped |
-| Decision log | `DECISIONS.md` | 22 recorded decisions |
+| Test suite and rule traceability | `tests/`, `requirements-dev.txt`, `RULE_TEST_MATRIX.md` | 38 passing tests; BR-01 to BR-32 mapped; one-command pytest run |
+| Decision log | `DECISIONS.md` | 20 one-line decisions with reasons |
 | Five-minute main-flow and two-edge-case demo | `demo/run_demo.py`, `demo/DEMO_SCRIPT.md` | Walkthrough ready; actual screen recording and link pending |
 | One-page summary and viva preparation | `PROJECT_SUMMARY.md`, `VIVA_GUIDE.md` | Ready locally; viva attendance pending |
 
@@ -17,6 +17,7 @@ From the repository root:
 
 ```bash
 python -m unittest discover -s tests -v
+python -m pytest -q
 python -m rto --config examples/config.json --commands examples/week2_commands.jsonl --output week2-results.json
 python demo/run_demo.py --auto
 ```
